@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Ingrid — Mi Vida bella</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Great Vibes, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Configuración de colores y fuentes personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wine: {
+                            DEFAULT: '#4A0E17',
+                            soft: '#5C1A24',
+                            light: '#782633',
+                            deep: '#330910'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF3EC',
+                            pastel: '#F2E5D7',
+                            ivory: '#FFFBF7'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            deep: '#C5A028',
+                            soft: '#E6CA6F'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Fondo elegante crema pastel con sutiles halos dorados y vino */
+        body {
+            background-color: #FAF3EC;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(242, 229, 215, 0.9) 0%, transparent 55%),
+                radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.14) 0%, transparent 55%);
+            color: #4A0E17;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Tarjeta con textura sutil tipo papel fino */
+        .paper-card {
+            background-color: #FFFBF7;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+            background-size: 22px 22px;
+        }
+
+        /* Animación suave fade-in */
+        @keyframes fadeInSoft {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInSoft 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Partículas doradas flotantes en el fondo */
+        .gold-particle {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.72) 0%, rgba(197, 160, 40, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.75;
+            }
+            80% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(18px) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Esquinas ornamentales doradas minimalistas */
+        .gold-corner {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: #D4AF37;
+            pointer-events: none;
+        }
+        .corner-tl { top: 12px; left: 12px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 4px; }
+        .corner-tr { top: 12px; right: 12px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 4px; }
+        .corner-bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 4px; }
+        .corner-br { bottom: 12px; right: 12px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 4px; }
+
+        /* Efecto elegante en botones */
+        .btn-elegant {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .btn-elegant:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -6px rgba(74, 14, 23, 0.35), 0 0 14px rgba(212, 175, 55, 0.28);
+        }
+        .btn-elegant:active {
+            transform: translateY(0);
+        }
+
+        /* Clase utilitaria para ocultar/mostrar secciones con total confiabilidad */
+        .is-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative selection:bg-cream-pastel selection:text-wine">
+
+    <!-- Fondo de partículas doradas -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. PORTADA (VISIBLE AL CARGAR)             -->
+    <!-- ========================================== -->
+    <main id="cover-section" class="relative z-10 w-full min-h-screen flex items-center justify-center px-5 py-8">
+        <div class="w-full max-w-md mx-auto paper-card rounded-2xl border border-gold/50 shadow-[0_20px_50px_rgba(74,14,23,0.12)] p-8 sm:p-11 text-center relative fade-in">
+            <!-- Esquinas doradas -->
+            <div class="gold-corner corner-tl"></div>
+            <div class="gold-corner corner-tr"></div>
+            <div class="gold-corner corner-bl"></div>
+            <div class="gold-corner corner-br"></div>
+
+            <!-- Ornamento superior -->
+            <div class="flex items-center justify-center gap-3 w-32 mx-auto mb-6">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold"></span>
+                <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <!-- Texto superior pequeño en dorado -->
+            <p class="font-sans text-[10px] sm:text-xs tracking-[0.22em] uppercase text-gold-deep font-medium mb-4">
+                Un detalle hecho desde el corazón
+            </p>
+
+            <!-- Título principal -->
+            <h1 class="font-serif text-4xl sm:text-[2.6rem] text-wine font-medium leading-tight mb-1">
+                Para ti, Ingrid
+            </h1>
+
+            <!-- Subtítulo en cursiva elegante -->
+            <p class="font-script text-4xl sm:text-5xl text-gold mb-7">
+                Mi Vida bella
+            </p>
+
+            <!-- Texto introductorio -->
+            <p class="font-serif italic text-[1.05rem] sm:text-[1.12rem] text-wine-soft leading-relaxed mb-9 px-1">
+                Hay sentimientos que no necesitan grandes explicaciones. A veces, basta con encontrar las palabras para decir: aquí estoy, con todo mi cariño.
+            </p>
+
+            <!-- Botón principal interactivo -->
+            <button id="open-letter-btn"
+                    type="button"
+                    class="btn-elegant w-full sm:w-auto px-9 py-4 rounded-full bg-wine hover:bg-wine-soft text-cream font-sans text-xs sm:text-sm font-medium tracking-[0.14em] uppercase border border-gold/70 shadow-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                <span>Lee con el corazón</span>
+                <svg class="w-4 h-4 text-gold-soft shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 9v.906a2.25 2.25 0 01-1.183 1.981l-6.478 3.488M2.25 9v.906a2.25 2.25 0 001.183 1.981l6.478 3.488m8.839 2.51l-4.66-2.51m0 0l-1.023-.55a2.25 2.25 0 00-2.134 0l-1.022.55m0 0l-4.661 2.51m16.5 1.615a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V8.844a2.25 2.25 0 011.183-1.98l7.5-4.04a2.25 2.25 0 012.134 0l7.5 4.04a2.25 2.25 0 011.183 1.98V19.5z" />
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 2. SECCIÓN DE LA CARTA (OCULTA AL INICIO)  -->
+    <!-- ========================================== -->
+    <section id="letter-section" class="is-hidden relative z-10 w-full max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+        <!-- Tarjeta de la carta -->
+        <article class="paper-card rounded-2xl border border-gold/50 shadow-[0_20px_55px_rgba(74,14,23,0.1)] p-7 sm:p-12 md:p-14 relative fade-in">
+            <!-- Esquinas doradas -->
+            <div class="gold-corner corner-tl"></div>
+            <div class="gold-corner corner-tr"></div>
+            <div class="gold-corner corner-bl"></div>
+            <div class="gold-corner corner-br"></div>
+
+            <!-- Encabezado de la carta -->
+            <header class="text-center mb-8 sm:mb-10">
+                <p class="font-sans text-[10px] tracking-[0.25em] uppercase text-gold-deep font-medium mb-2">
+                    Con todo mi cariño
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-wine font-medium">
+                    Para ti, mi Vida bella ❤️
+                </h2>
+                <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+            </header>
+
+            <!-- Cuerpo exacto de la carta -->
+            <div class="font-serif text-[1.06rem] sm:text-[1.15rem] leading-[1.9] text-wine-soft space-y-5 text-left sm:text-justify">
+                <p>
+                    Sé que en este momento debes estar saturada de muchas cosas, con situaciones por resolver, preocupaciones y quizás días en los que sientes que tienes demasiado sobre tus hombros.
+                </p>
+                <p>
+                    Quisiera que supieras que no tienes que sentirte sola en medio de todo eso. Tienes mi mano, mi corazón y todo mi ser para apoyarte. Quiero estar para ti en todos los sentidos: escucharte, acompañarte, darte una palabra de aliento, compartir tus silencios o simplemente abrazarte cuando las palabras no sean suficientes.
+                </p>
+                <p>
+                    No pretendo tener soluciones para todo lo que estás viviendo, pero sí tengo un cariño inmenso por ti y unas ganas sinceras de acompañarte.
+                </p>
+                <p>
+                    Y si me lo permites, quiero que con el tiempo, poquito a poquito, pueda hacer tus cargas un poco más livianas, regalarte tranquilidad en medio de los días difíciles y recordarte que también mereces descansar, sonreír y sentirte querida.
+                </p>
+                <p>
+                    Quiero que sepas que mi ilusión de quererte sigue intacta. Que hay mucho cariño en mí que quisiera convertir en momentos bonitos, en compañía, en detalles y en esa tranquilidad que a veces tanto necesitamos.
+                </p>
+                <p>
+                    No sé qué nos tenga preparado el tiempo, pero sí sé lo que hoy siento por ti: un cariño sincero, unas ganas enormes de verte bien y el deseo de poder estar a tu lado, acompañándote y cuidándote desde el corazón.
+                </p>
+                <p>
+                    Nunca olvides que aquí tienes una mano que desea sostener la tuya, un corazón que te quiere profundamente y a alguien que, con todo su cariño, desea acompañarte, cuidarte y hacerte sentir que la vida también puede ser un poquito más bonita cuando se comparte.
+                </p>
+            </div>
+
+            <!-- Firma de la carta -->
+            <div class="mt-10 text-right sm:pr-2">
+                <p class="font-serif italic text-lg sm:text-xl text-wine-soft">
+                    Con todo mi cariño,
+                </p>
+                <p class="font-script text-4xl sm:text-5xl text-wine mt-1">
+                    Tu amor bonito. <span class="font-sans text-2xl sm:text-3xl not-italic">❤️</span>
+                </p>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- BOTÓN MUSICAL Y REPRODUCTOR DE YOUTUBE     -->
+            <!-- ========================================== -->
+            <div class="mt-12 pt-9 border-t border-gold/35 text-center">
+                <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-gold-deep font-medium mb-4">
+                    Una melodía especial
+                </p>
+
+                <button id="toggle-music-btn"
+                        type="button"
+                        class="btn-elegant w-full sm:w-auto px-7 py-3.5 rounded-full bg-cream-pastel hover:bg-cream text-wine font-sans text-xs sm:text-[13px] font-medium tracking-wide border border-gold/70 shadow-sm inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                    <svg class="w-4 h-4 text-gold-deep shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+                    </svg>
+                    <span>Una canción para que acompañes estas palabras</span>
+                </button>
+
+                <!-- Contenedor del reproductor (se despliega al hacer clic) -->
+                <div id="music-container" class="is-hidden mt-6 bg-cream border border-gold/45 rounded-2xl p-4 sm:p-5 max-w-md mx-auto shadow-md fade-in">
+                    <p class="font-serif text-lg text-wine font-medium">Creo en ti</p>
+                    <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-gold-deep mb-4">Reik</p>
+
+                    <!-- Contenedor responsivo 16:9 -->
+                    <div class="relative w-full overflow-hidden rounded-xl border border-gold/40 bg-wine-deep shadow-inner" style="padding-top: 56.25%;">
+                        <iframe
+                            id="youtube-iframe"
+                            class="absolute top-0 left-0 w-full h-full"
+                            src=""
+                            title="Creo en ti - Reik"
+                            frameborder="0"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <!-- Enlace directo tipo botón a YouTube -->
+                    <div class="mt-4">
+                        <a href="https://youtu.be/yebWZqPnLCw?si=hZ4CejnMlDEZTCWB"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-cream-pastel hover:bg-wine hover:text-cream text-wine border border-gold/60 font-sans text-[11px] font-medium tracking-wider transition">
+                            <span>Abrir directamente en YouTube</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========================================== -->
+        <!-- CIERRE ELEGANTE AL FINAL DE LA CARTA       -->
+        <!-- ========================================== -->
+        <footer class="mt-8 rounded-2xl bg-wine text-cream border border-gold/60 p-8 sm:p-10 text-center relative shadow-[0_18px_40px_rgba(51,9,16,0.22)] fade-in">
+            <div class="gold-corner corner-tl opacity-70"></div>
+            <div class="gold-corner corner-tr opacity-70"></div>
+            <div class="gold-corner corner-bl opacity-70"></div>
+            <div class="gold-corner corner-br opacity-70"></div>
+
+            <p class="font-sans text-[10px] sm:text-xs tracking-[0.25em] uppercase text-gold-soft font-medium mb-2">
+                Con cariño siempre
+            </p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-cream-ivory font-medium mb-4">
+                Para ti, Ingrid
+            </h3>
+            <p class="font-serif italic text-[1.02rem] sm:text-[1.1rem] text-cream-pastel max-w-md mx-auto leading-relaxed mb-6">
+                Hay cariños que se demuestran estando presentes, acompañando con paciencia y deseando de corazón que la otra persona esté bien.
+            </p>
+            <p class="font-script text-3xl sm:text-4xl text-gold-soft">
+                Att. Tu amor bonito
+            </p>
+        </footer>
+
+        <!-- Botón discreto para volver a la portada -->
+        <div class="text-center mt-8">
+            <button id="back-to-cover-btn"
+                    type="button"
+                    class="font-sans text-[11px] tracking-[0.18em] uppercase text-wine-soft hover:text-wine border-b border-transparent hover:border-gold pb-1 transition cursor-pointer">
+                ← Volver a la portada
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LIMPIO Y 100% CONFIABLE         -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var coverSection = document.getElementById('cover-section');
+            var letterSection = document.getElementById('letter-section');
+            var openLetterBtn = document.getElementById('open-letter-btn');
+            var backToCoverBtn = document.getElementById('back-to-cover-btn');
+            var toggleMusicBtn = document.getElementById('toggle-music-btn');
+            var musicContainer = document.getElementById('music-container');
+            var youtubeIframe = document.getElementById('youtube-iframe');
+            var particlesContainer = document.getElementById('particles-container');
+
+            var YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/yebWZqPnLCw?autoplay=1&rel=0';
+
+            // Generar partículas doradas sutiles en el fondo
+            function createParticles() {
+                if (!particlesContainer) return;
+                var total = 16;
+                for (var i = 0; i < total; i++) {
+                    var particle = document.createElement('div');
+                    particle.className = 'gold-particle';
+                    var size = Math.random() * 8 + 4;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = (Math.random() * 100) + 'vw';
+                    particle.style.animationDuration = (Math.random() * 14 + 12) + 's';
+                    particle.style.animationDelay = (Math.random() * 10) + 's';
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            createParticles();
+
+            // Abrir la carta desde la portada
+            if (openLetterBtn && coverSection && letterSection) {
+                openLetterBtn.addEventListener('click', function () {
+                    coverSection.classList.add('is-hidden');
+                    letterSection.classList.remove('is-hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Desplegar y reproducir la canción en YouTube
+            if (toggleMusicBtn && musicContainer && youtubeIframe) {
+                toggleMusicBtn.addEventListener('click', function () {
+                    var isHidden = musicContainer.classList.contains('is-hidden');
+                    if (isHidden) {
+                        youtubeIframe.src = YOUTUBE_EMBED_URL;
+                        musicContainer.classList.remove('is-hidden');
+                        musicContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    } else {
+                        musicContainer.classList.add('is-hidden');
+                        youtubeIframe.src = '';
+                    }
+                });
+            }
+
+            // Volver a la portada y detener la canción si estaba sonando
+            if (backToCoverBtn && coverSection && letterSection) {
+                backToCoverBtn.addEventListener('click', function () {
+                    if (musicContainer && youtubeIframe) {
+                        musicContainer.classList.add('is-hidden');
+                        youtubeIframe.src = '';
+                    }
+                    letterSection.classList.add('is-hidden');
+                    coverSection.classList.remove('is-hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
